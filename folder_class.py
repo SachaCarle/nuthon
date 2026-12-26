@@ -21,7 +21,12 @@ class folder_meta(type):
                 for key, value in base.__dict__.items():
                     if hasattr(value, '__isabstractmethod__'):
                         if value.__isabstractmethod__:
-                            if hasattr(body, key) and not getattr(body, key).__isabstractmethod__: continue
+                            if key in body and hasattr(body[key], '__isabstractmethod__') and body[key].__isabstractmethod__ is False: continue
+                            elif key in body and not hasattr(body[key], '__isabstractmethod__'): continue
+                            elif key in body:
+                                print ("folder_class:27", base, key, list(body.keys()),
+                                       key in body.keys(), hasattr(body[key], '__isabstractmethod__'))
+                                raise NotImplementedError
                             else:
                                 abstracts.append(key)
                                 if not (base.__name__ in abstract_bases):
