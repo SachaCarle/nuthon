@@ -11,5 +11,5 @@ def {name}(*args, **kwargs):
     code = compile(script, f"<{path}>", 'exec', **kw)
     if globals is ...: globals = dict()
     if locals is ...: locals = dict()
-    exec(code, globals=dict(), locals=locals)
+    exec(code, globals=globals, locals=locals)
     return locals[name]
